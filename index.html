@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy Bites</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
 <style>
-/* Happy Bites image placeholders — replace these blocks with real images later */
+/* Happy Bites image styling */
 .hero-image-placeholder {
   min-height: 340px;
   display: flex;
@@ -12,6 +12,16 @@
   color: #9a6545;
   text-align: center;
   overflow: hidden;
+  border: 0;
+  background: transparent;
+}
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover;
+  border-radius: 22px;
 }
 .image-placeholder-content {
   display: flex;
@@ -43,6 +53,7 @@
 .product-image-placeholder small { font-size: 11px; }
 @media (max-width: 600px) {
   .hero-image-placeholder { min-height: 230px; }
+  .hero-photo { min-height: 230px; }
   .product-image-placeholder { height: 125px; }
 }
 </style>
@@ -65,12 +76,8 @@
     </button>
   </div>
 </header>
-<main><section class="hero wrap" id="home"><div><small>FRESHLY MADE. HAPPILY SERVED.</small><h1>Good Food,<br>Great Mood!</h1><p>Your favourite bites, freshly prepared and delivered to your doorstep.</p><a class="btn" href="#menu">Explore Menu</a></div><div class="hero-art hero-image-placeholder" role="img" aria-label="Hero food image placeholder">
-  <div class="image-placeholder-content">
-    <span class="placeholder-icon">🖼️</span>
-    <strong>Hero Image</strong>
-    <small>Food photography will be added here</small>
-  </div>
+<main><section class="hero wrap" id="home"><div><small>FRESHLY MADE. HAPPILY SERVED.</small><h1>Good Food,<br>Great Mood!</h1><p>Your favourite bites, freshly prepared and delivered to your doorstep.</p><a class="btn" href="#menu">Explore Menu</a></div><div class="hero-art hero-image-placeholder">
+  <img class="hero-photo" src="images/hero image.png" alt="A selection of freshly prepared Happy Bites food">
 </div></section>
 <section class="wrap" id="menu"><small>MADE TO MAKE YOU SMILE</small><h2>Our Menu</h2><div id="filters" class="filters"></div><div id="products" class="products"></div></section>
 <section class="about wrap" id="about"><small>A LITTLE ABOUT US</small><h2>Good food. Happy moments.</h2><p>At Happy Bites, we believe great food can turn an ordinary day into a happy one. Every order is prepared fresh and served with care.</p></section>

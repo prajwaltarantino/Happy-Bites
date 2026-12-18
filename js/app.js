@@ -21,6 +21,18 @@
     );
   }
 
+  const productImages = {
+    "veg-burger": "Burger.png", "chicken-burger": "Burger.png",
+    "paneer-sandwich": "Sandwich.png", "corn-sandwich": "Sandwich.png", "chicken-sandwich": "Sandwich.png",
+    "plain-bun": "bun maska.png", "chocolate-bun": "chocolate-bun.png",
+    "gulkan-bun": "bun maska gulkan.png", "jam-bun": "bun maska jam.png",
+    "veg-roll": "Rolls.png", "paneer-roll": "Rolls.png", "chicken-roll": "Rolls.png",
+    "veg-nuggets": "Nuggets.png", "corn-nuggets": "Nuggets.png", "chicken-nuggets": "Nuggets.png",
+    "fries": "French Fries.png", "simelly": "Smiley.png", "stars": "Stars.png",
+    "combo1": "Burger Combo.png", "combo2": "Burger.png",
+    "combo3": "sandwich Combo.png", "combo4": "Sandwich.png"
+  };
+
   function render() {
     $("#filters").innerHTML = cats.map(c =>
       `<button class="${c === cat ? "active" : ""}"
@@ -29,11 +41,13 @@
 
     $("#products").innerHTML = MENU
       .filter(p => cat === "All" || p.cat === cat)
+      .map(p => ({ ...p, image: productImages[p.id] || "Burger.png" }))
       .map(p => `
         <article class="card">
-          <div class="product-image-placeholder" role="img" aria-label="${p.name} image placeholder">
-            <span>🖼️</span>
-            <small>Product image</small>
+          <div class="product-image-placeholder" style="padding:0;border:0;background:transparent;overflow:hidden;">
+            <img src="images/${p.image}" alt="${p.name}" loading="lazy"
+              style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;"
+              onerror="this.style.display='none';">
           </div>
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
