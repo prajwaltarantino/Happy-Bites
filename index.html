@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy Bites</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+<style>
+/* Happy Bites image placeholders — replace these blocks with real images later */
+.hero-image-placeholder {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #efb88f;
+  border-radius: 24px;
+  background: #fff0e3;
+  color: #9a6545;
+  text-align: center;
+  overflow: hidden;
+}
+.image-placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 24px;
+}
+.image-placeholder-content .placeholder-icon { font-size: 38px; }
+.image-placeholder-content strong { font-size: 18px; }
+.image-placeholder-content small { font-size: 13px; color: #9a8172; }
+.product-image-placeholder {
+  width: 100%;
+  height: 150px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  border: 1.5px dashed #efc6a8;
+  border-radius: 14px;
+  background: #fff2e8;
+  color: #a87859;
+  text-align: center;
+  box-sizing: border-box;
+}
+.product-image-placeholder span { font-size: 27px; }
+.product-image-placeholder small { font-size: 11px; }
+@media (max-width: 600px) {
+  .hero-image-placeholder { min-height: 230px; }
+  .product-image-placeholder { height: 125px; }
+}
+</style>
+</head><body>
+<header class="site-header">
+  <a class="brand" href="#home">
+    <img src="images/happy-bites-logo.png" alt="Happy Bites">
+</a>
+  <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button id="open-cart" type="button">🛍 Cart <b id="count">0</b></button>
+    <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button"
+      aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main><section class="hero wrap" id="home"><div><small>FRESHLY MADE. HAPPILY SERVED.</small><h1>Good Food,<br>Great Mood!</h1><p>Your favourite bites, freshly prepared and delivered to your doorstep.</p><a class="btn" href="#menu">Explore Menu</a></div><div class="hero-art hero-image-placeholder" role="img" aria-label="Hero food image placeholder">
+  <div class="image-placeholder-content">
+    <span class="placeholder-icon">🖼️</span>
+    <strong>Hero Image</strong>
+    <small>Food photography will be added here</small>
+  </div>
+</div></section>
+<section class="wrap" id="menu"><small>MADE TO MAKE YOU SMILE</small><h2>Our Menu</h2><div id="filters" class="filters"></div><div id="products" class="products"></div></section>
+<section class="about wrap" id="about"><small>A LITTLE ABOUT US</small><h2>Good food. Happy moments.</h2><p>At Happy Bites, we believe great food can turn an ordinary day into a happy one. Every order is prepared fresh and served with care.</p></section>
+<section class="wrap contact" id="contact">
+  <div>
+    <small>WE’RE HERE FOR YOU</small>
+    <h2>Craving something delicious?</h2>
+  </div>
+  <p>
+    Delivery-only kitchen<br>
+    <strong>Call us: <a href="tel:+919164084549">91640 84549</a></strong><br>
+    <a id="wa-contact" href="https://wa.me/919164084549" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+  </p>
+</section></main><footer>© <span id="year"></span> Happy Bites · GOOD FOOD, GREAT MOOD!</footer>
+<div id="shade"></div><aside id="cart"><button id="close-cart" class="close">✕</button><h2>Your Cart</h2><div id="cart-items"></div><h3>Grand total: <span id="total">₹0</span></h3><button id="checkout" class="btn">Proceed to Checkout</button></aside>
+
+<!-- Before-checkout delivery and WhatsApp notice -->
+<div id="order-notice" class="notice-overlay" aria-hidden="true">
+  <section class="notice-modal" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <button type="button" class="notice-close" id="notice-close" aria-label="Close">×</button>
+
+    <div class="notice-top">
+      <div class="notice-icon">🍔</div>
+      <p class="notice-eyebrow">HAPPY BITES · GOOD FOOD, GREAT MOOD!</p>
+      <h2 id="notice-title">One quick thing before you order!</h2>
+      <p>We’re excited to get your favourites to you. Here’s how our delivery and confirmation work.</p>
+    </div>
+
+    <div class="notice-radius">
+      <span class="notice-pin">📍</span>
+      <div>
+        <strong>7 KM DELIVERY AREA</strong>
+        <p>We deliver within a 7 km radius of our kitchen. Orders outside this area may be cancelled after we check your address.</p>
+      </div>
+    </div>
+
+    <div class="notice-steps">
+      <h3>How your order gets confirmed</h3>
+      <div class="notice-step"><span>1</span><p><strong>Enter your details</strong><small>Fill in your name, phone number and delivery address at checkout.</small></p></div>
+      <div class="notice-step"><span>2</span><p><strong>Send your order on WhatsApp</strong><small>After submitting the form, WhatsApp will open with your order message ready. Tap <b>Send</b> to share it with us.</small></p></div>
+      <div class="notice-step"><span>3</span><p><strong>We’ll verify your location</strong><small>Our team may ask you to share your live location on WhatsApp to check delivery availability.</small></p></div>
+      <div class="notice-step"><span>4</span><p><strong>Wait for our confirmation</strong><small>Your order is confirmed only when our team confirms it with you on WhatsApp.</small></p></div>
+    </div>
+
+    <div class="notice-reminder">💬 <span><strong>Just a reminder:</strong> Submitting the website form does not confirm your order. Please make sure you send the WhatsApp message too.</span></div>
+
+    <div class="notice-actions">
+      <button type="button" class="btn notice-continue" id="notice-continue">Continue to Checkout</button>
+      <button type="button" class="notice-cancel" id="notice-cancel">Back to cart</button>
+    </div>
+  </section>
+</div>
+
+<script src="js/config.js"></script><script src="js/menu.js"></script><script src="js/app.js"></script></body></html>
