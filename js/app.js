@@ -22,15 +22,15 @@
   }
 
   const productImages = {
-    "veg-burger": "Burger.png", "chicken-burger": "Burger.png",
-    "paneer-sandwich": "Sandwich.png", "corn-sandwich": "Sandwich.png", "chicken-sandwich": "Sandwich.png",
-    "plain-bun": "bun maska.png", "chocolate-bun": "chocolate-bun.png",
-    "gulkan-bun": "bun maska gulkan.png", "jam-bun": "bun maska jam.png",
-    "veg-roll": "Rolls.png", "paneer-roll": "Rolls.png", "chicken-roll": "Rolls.png",
-    "veg-nuggets": "Nuggets.png", "corn-nuggets": "Nuggets.png", "chicken-nuggets": "Nuggets.png",
-    "fries": "French Fries.png", "simelly": "Smiley.png", "stars": "Stars.png",
-    "combo1": "Burger Combo.png", "combo2": "Burger.png",
-    "combo3": "sandwich Combo.png", "combo4": "Sandwich.png"
+    "veg-burger": "Burger.webp", "chicken-burger": "Burger.webp",
+    "paneer-sandwich": "Sandwich.webp", "corn-sandwich": "Sandwich.webp", "chicken-sandwich": "Sandwich.webp",
+    "plain-bun": "bun maska.webp", "chocolate-bun": "chocolate-bun.webp",
+    "gulkan-bun": "bun maska gulkan.webp", "jam-bun": "bun maska jam.webp",
+    "veg-roll": "Rolls.webp", "paneer-roll": "Rolls.webp", "chicken-roll": "Rolls.webp",
+    "veg-nuggets": "Nuggets.webp", "corn-nuggets": "Nuggets.webp", "chicken-nuggets": "Nuggets.webp",
+    "fries": "French Fries.webp", "simelly": "Smiley.webp", "stars": "Stars.webp",
+    "combo1": "Burger Combo.webp", "combo2": "Burger Combo.webp",
+    "combo3": "sandwich Combo.webp", "combo4": "sandwich Combo.webp"
   };
 
   function render() {
@@ -41,7 +41,7 @@
 
     $("#products").innerHTML = MENU
       .filter(p => cat === "All" || p.cat === cat)
-      .map(p => ({ ...p, image: productImages[p.id] || "Burger.png" }))
+      .map(p => ({ ...p, image: productImages[p.id] || "Burger.webp" }))
       .map(p => `
         <article class="card">
           <div class="product-image-placeholder" style="padding:0;border:0;background:transparent;overflow:hidden;">
