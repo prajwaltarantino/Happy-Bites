@@ -24,7 +24,7 @@
     if (unavailable) { alert(unavailable.name + " is out of stock. Please update your cart."); location.href = "index.html#menu"; return; }
     const subtotal = items.reduce((sum, x) => sum + x.qty * x.price, 0);
     const freeItems = items.reduce((sum, x) => sum + freeQty(x, liveState), 0);
-    const deliveryCharge = subtotal > 0 && subtotal < 300 ? 30 : 0;
+    const deliveryCharge = subtotal > 0 && subtotal < 250 ? 30 : 0;
     const total = subtotal + deliveryCharge;
     $("#summary").innerHTML = items.map(x => {
       const free = freeQty(x, liveState);
@@ -38,7 +38,7 @@
       if (unavailableNow) { alert(unavailableNow.name + " is out of stock. Please update your cart."); location.href = "index.html#menu"; return; }
       const verifiedFreeItems = items.reduce((sum, x) => sum + freeQty(x, latest), 0);
       const verifiedSubtotal = items.reduce((sum, x) => sum + x.qty * x.price, 0);
-      const verifiedDelivery = verifiedSubtotal > 0 && verifiedSubtotal < 300 ? 30 : 0;
+      const verifiedDelivery = verifiedSubtotal > 0 && verifiedSubtotal < 250 ? 30 : 0;
       const verifiedTotal = verifiedSubtotal + verifiedDelivery;
       const v = Object.fromEntries(new FormData(e.target));
       const order = { orderId:"HB" + Date.now(), createdAt:new Date().toISOString(), customer:v, items, bogo:{active:verifiedFreeItems > 0, freeItems:verifiedFreeItems}, subtotal:verifiedSubtotal, deliveryCharge:verifiedDelivery, total:verifiedTotal, status:"Pending confirmation" };

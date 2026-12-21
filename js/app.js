@@ -127,7 +127,7 @@
         }).join("")
       : `<div class="empty-cart"><div>🛍️</div><h3>Your cart is empty</h3><p>Looks like you haven't added anything delicious yet!</p><button class="btn" id="continue-shopping">Explore Menu</button></div>`;
     const subtotal = total();
-    const deliveryCharge = subtotal > 0 && subtotal < 300 ? 30 : 0;
+    const deliveryCharge = subtotal > 0 && subtotal < 250 ? 30 : 0;
     const grandTotal = subtotal + deliveryCharge;
     if (items.length) {
       if (freeCount) $("#cart-items").innerHTML += `<div class="cart-row delivery-breakdown"><span>🎉 BOGO offer · ${freeCount} free ${freeCount === 1 ? "item" : "items"}</span><b>₹0</b></div>`;

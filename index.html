@@ -95,24 +95,6 @@
 </style>
 </head><body>
 
-<div id="hb-launch-screen" aria-label="HAPPY BITES grand launch" hidden>
-  <div class="hb-launch-inner">
-    <img class="hb-launch-logo" src="images/happy-bites-logo.webp" alt="HAPPY BITES">
-    <div class="hb-launch-kicker">FRESHLY MADE · HAPPILY SERVED</div>
-    <h1 class="hb-launch-title">A little more<br><em>happiness</em><br>is coming.</h1>
-    <p class="hb-launch-copy">Your favourite bites are getting ready. Fresh flavours, happy moments and something delicious are almost here.</p>
-    <div class="hb-launch-rule"></div>
-    <div class="hb-launch-date">GRAND LAUNCH · 23 DECEMBER 2026 · 10:00 AM</div>
-    <div class="hb-launch-countdown" aria-live="off">
-      <div class="hb-launch-unit"><span class="hb-launch-number" id="hb-days">00</span><span class="hb-launch-label">DAYS</span></div>
-      <div class="hb-launch-unit"><span class="hb-launch-number" id="hb-hours">00</span><span class="hb-launch-label">HOURS</span></div>
-      <div class="hb-launch-unit"><span class="hb-launch-number" id="hb-minutes">00</span><span class="hb-launch-label">MINUTES</span></div>
-      <div class="hb-launch-unit"><span class="hb-launch-number" id="hb-seconds">00</span><span class="hb-launch-label">SECONDS</span></div>
-    </div>
-    <div class="hb-launch-foot">GOOD FOOD. GREAT MOOD.</div>
-  </div>
-</div>
-
 <header class="site-header">
   <a class="brand" href="#home">
     <img src="images/happy-bites-logo.webp" alt="Happy Bites">
@@ -187,38 +169,6 @@
 </div>
 
 <script src="js/config.js"></script><script src="js/store-status.js"></script><script src="js/menu.js"></script><script src="js/app.js"></script>
-<script>
-(function () {
-  const screen = document.getElementById("hb-launch-screen");
-  if (!screen) return;
-  // 23 December 2026, 10:00 AM India Standard Time (UTC+05:30).
-  const launchAt = Date.UTC(2026, 11, 23, 4, 30, 0);
-  const ids = ["days", "hours", "minutes", "seconds"];
-  function updateLaunchScreen() {
-    const remaining = launchAt - Date.now();
-    if (remaining <= 0) {
-      screen.hidden = true;
-      document.body.style.overflow = "";
-      clearInterval(timer);
-      return;
-    }
-    screen.hidden = false;
-    document.body.style.overflow = "hidden";
-    let seconds = Math.floor(remaining / 1000);
-    const values = [
-      Math.floor(seconds / 86400),
-      Math.floor((seconds % 86400) / 3600),
-      Math.floor((seconds % 3600) / 60),
-      seconds % 60
-    ];
-    ids.forEach((id, index) => {
-      const node = document.getElementById("hb-" + id);
-      if (node) node.textContent = String(values[index]).padStart(2, "0");
-    });
-  }
-  updateLaunchScreen();
-  const timer = setInterval(updateLaunchScreen, 1000);
-})();
-</script>
+
 
 </body></html>
