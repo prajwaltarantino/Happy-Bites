@@ -1,0 +1,13 @@
+HAPPY BITES - Google Sheets temporary controls
+
+The website is configured with your deployed Apps Script URL. The Apps Script must be the same code in backend/Code.gs.
+
+Google Sheet tab name: Control
+A1 SETTING | B1 VALUE
+A2 restaurant_status | B2 OPEN or CLOSED
+A4 product_id | B4 availability
+Rows 5 onward: product IDs in column A and AVAILABLE / OUT OF STOCK in column B.
+
+The website reads the sheet immediately on page load and every 30 seconds. CLOSED disables ordering and displays the closed page. Mark a product OUT OF STOCK to disable its order button. Checkout checks status again.
+
+After changing Apps Script code, deploy a NEW VERSION using Deploy > Manage deployments > Edit > New version > Deploy. Keep access set to Anyone and execute as Me.

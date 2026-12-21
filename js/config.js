@@ -1,8 +1,4 @@
 window.HB = {
   whatsapp: "919164084549",
-  appsScriptUrl: "",
-
-  kitchenLat: 13.100992099076127,
-  kitchenLng: 77.48707830582418,
-  deliveryRadiusKm: 5
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxDY3s8ih2GAmp9eejaOCnVMF4e9sUL6fdLojYsGdCvJOXPVKzUG7wy3qssehQ2Ohdd_w/exec"
 };
