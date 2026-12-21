@@ -56,8 +56,63 @@
   .hero-photo { min-height: 230px; }
   .product-image-placeholder { height: 125px; }
 }
+
+/* Premium Grand Launch barrier */
+#hb-launch-screen {
+  position: fixed; inset: 0; z-index: 99999; display: flex;
+  align-items: center; justify-content: center; overflow: hidden;
+  padding: 28px 20px; box-sizing: border-box; color: #fffaf4;
+  background:
+    radial-gradient(ellipse at 78% 22%, rgba(244,119,56,.24), transparent 38%),
+    radial-gradient(ellipse at 15% 85%, rgba(244,119,56,.13), transparent 35%),
+    #171513;
+  text-align: center;
+}
+#hb-launch-screen[hidden] { display: none; }
+#hb-launch-screen:before {
+  content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,250,244,.13);
+  pointer-events: none;
+}
+.hb-launch-inner { position: relative; width: min(680px,100%); }
+.hb-launch-logo { width: 112px; height: 112px; object-fit: contain; margin: 0 auto 26px; }
+.hb-launch-kicker { color: #f47738; font-size: 11px; font-weight: 800; letter-spacing: .28em; }
+.hb-launch-title { margin: 17px 0 12px; color: #fffaf4; font-size: clamp(42px,8vw,76px); line-height: .98; letter-spacing: -.055em; font-weight: 800; }
+.hb-launch-title em { color: #f47738; font-style: normal; }
+.hb-launch-copy { max-width: 440px; margin: 0 auto; color: rgba(255,250,244,.72); font-size: 15px; line-height: 1.7; }
+.hb-launch-rule { width: 46px; height: 2px; background: #f47738; margin: 28px auto; }
+.hb-launch-date { color: #fffaf4; font-size: 13px; font-weight: 700; letter-spacing: .16em; }
+.hb-launch-countdown { display: flex; justify-content: center; gap: clamp(12px,3vw,30px); margin: 24px 0 28px; }
+.hb-launch-unit { min-width: 58px; }
+.hb-launch-number { display: block; color: #fffaf4; font-size: clamp(27px,5vw,42px); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hb-launch-label { display: block; margin-top: 4px; color: rgba(255,250,244,.48); font-size: 9px; letter-spacing: .18em; }
+.hb-launch-foot { color: rgba(255,250,244,.45); font-size: 10px; letter-spacing: .2em; }
+@media (max-width: 480px) {
+  #hb-launch-screen:before { inset: 10px; }
+  .hb-launch-logo { width: 92px; height: 92px; }
+  .hb-launch-copy { font-size: 13px; }
+}
+
 </style>
 </head><body>
+
+<div id="hb-launch-screen" aria-label="HAPPY BITES grand launch" hidden>
+  <div class="hb-launch-inner">
+    <img class="hb-launch-logo" src="images/happy-bites-logo.webp" alt="HAPPY BITES">
+    <div class="hb-launch-kicker">FRESHLY MADE · HAPPILY SERVED</div>
+    <h1 class="hb-launch-title">A little more<br><em>happiness</em><br>is coming.</h1>
+    <p class="hb-launch-copy">Your favourite bites are getting ready. Fresh flavours, happy moments and something delicious are almost here.</p>
+    <div class="hb-launch-rule"></div>
+    <div class="hb-launch-date">GRAND LAUNCH · 23 DECEMBER 2026 · 10:00 AM</div>
+    <div class="hb-launch-countdown" aria-live="off">
+      <div class="hb-launch-unit"><span class="hb-launch-number" id="hb-days">00</span><span class="hb-launch-label">DAYS</span></div>
+      <div class="hb-launch-unit"><span class="hb-launch-number" id="hb-hours">00</span><span class="hb-launch-label">HOURS</span></div>
+      <div class="hb-launch-unit"><span class="hb-launch-number" id="hb-minutes">00</span><span class="hb-launch-label">MINUTES</span></div>
+      <div class="hb-launch-unit"><span class="hb-launch-number" id="hb-seconds">00</span><span class="hb-launch-label">SECONDS</span></div>
+    </div>
+    <div class="hb-launch-foot">GOOD FOOD. GREAT MOOD.</div>
+  </div>
+</div>
+
 <header class="site-header">
   <a class="brand" href="#home">
     <img src="images/happy-bites-logo.webp" alt="Happy Bites">
@@ -131,4 +186,39 @@
   </section>
 </div>
 
-<script src="js/config.js"></script><script src="js/store-status.js"></script><script src="js/menu.js"></script><script src="js/app.js"></script></body></html>
+<script src="js/config.js"></script><script src="js/store-status.js"></script><script src="js/menu.js"></script><script src="js/app.js"></script>
+<script>
+(function () {
+  const screen = document.getElementById("hb-launch-screen");
+  if (!screen) return;
+  // 23 December 2026, 10:00 AM India Standard Time (UTC+05:30).
+  const launchAt = Date.UTC(2026, 11, 23, 4, 30, 0);
+  const ids = ["days", "hours", "minutes", "seconds"];
+  function updateLaunchScreen() {
+    const remaining = launchAt - Date.now();
+    if (remaining <= 0) {
+      screen.hidden = true;
+      document.body.style.overflow = "";
+      clearInterval(timer);
+      return;
+    }
+    screen.hidden = false;
+    document.body.style.overflow = "hidden";
+    let seconds = Math.floor(remaining / 1000);
+    const values = [
+      Math.floor(seconds / 86400),
+      Math.floor((seconds % 86400) / 3600),
+      Math.floor((seconds % 3600) / 60),
+      seconds % 60
+    ];
+    ids.forEach((id, index) => {
+      const node = document.getElementById("hb-" + id);
+      if (node) node.textContent = String(values[index]).padStart(2, "0");
+    });
+  }
+  updateLaunchScreen();
+  const timer = setInterval(updateLaunchScreen, 1000);
+})();
+</script>
+
+</body></html>
